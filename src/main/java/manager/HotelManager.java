@@ -1,6 +1,7 @@
 package manager;
 
 import model.Hotel;
+import model.Room;
 import storage.HotelStorage;
 
 import java.util.ArrayList;
@@ -90,19 +91,21 @@ public class HotelManager {
         return tempHotels;
     }
 
-    public void remove(int id) {
+    public void remove(int id, ReservationManager reservationManager, RoomManager roomManager) {
 
         Hotel hotel = search(id);
 
-        if (hotel != null) {
+        if (hotel != null && !reservationManager.hasReservationsForHotel(id)) {
 
+            roomManager.removeAllByHotel(id);
             hotels.remove(hotel);
             hotelStorage.save(hotels);
 
             System.out.println("Hotel removed successfully.");
         }
+
         else {
-            System.out.println("Hotel not found.");
+            System.out.println("Hotel cannot be removed or isn't found.");
         }
     }
 }

@@ -6,7 +6,6 @@ public class Reservation {
 
     private int id;
     private String clientName;
-    private String hotelName;
     private int roomId;
     private LocalDate checkIn;
     private LocalDate checkOut;
@@ -71,5 +70,11 @@ public class Reservation {
 
     public void setGuestNumber(int guestNumber) {
         this.guestNumber = guestNumber;
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "Reservation ID: %d | Client: %s | Room ID: %d | Check-in: %s | Check-out: %s | Guests: %d", id, clientName, roomId, checkIn, checkOut, guestNumber);
     }
 }

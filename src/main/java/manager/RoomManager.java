@@ -192,19 +192,26 @@ public class RoomManager {
         }
     }
 
-    public void remove(int id) {
+    public void remove(int id, ReservationManager reservationManager) {
 
         Room room = search(id);
 
-        if (room != null) {
+        if (room != null && !reservationManager.hasReservationsForRoom(id)) {
 
             rooms.remove(room);
             roomStorage.save(rooms);
 
             System.out.println("Room removed successfully.");
         }
+
         else {
-            System.out.println("Room not found.");
+            System.out.println("Room cannot be removed or isn't found.");
         }
+    }
+
+    public void removeAllByHotel(int hotelId) {
+
+        rooms.removeIf(room -> room.getHotelId() == hotelId);
+        roomStorage.save(rooms);
     }
 }
