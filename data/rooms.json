@@ -1,1 +1,22 @@
-[ ]
+[ {
+  "id" : 1,
+  "number" : 101,
+  "type" : "DOUBLE",
+  "capacity" : 2,
+  "price" : 50,
+  "hotelId" : 1
+}, {
+  "id" : 2,
+  "number" : 408,
+  "type" : "APARTMENT",
+  "capacity" : 4,
+  "price" : 89,
+  "hotelId" : 2
+}, {
+  "id" : 3,
+  "number" : 505,
+  "type" : "SINGLE",
+  "capacity" : 1,
+  "price" : 105,
+  "hotelId" : 3
+} ]

@@ -74,6 +74,6 @@ public class Room {
 
     @Override
     public String toString() {
-        return String.format("%d. %d - %s - %d - %s - %d", id, number, type, capacity, price, hotelId);
+        return String.format("%d. Number: %d - Type: %s - Capacity: %d - Price: %s - Hotel ID: %d", id, number, type, capacity, price, hotelId);
     }
 }

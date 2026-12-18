@@ -5,6 +5,7 @@ import manager.ReservationManager;
 import manager.RoomManager;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class ReservationMenu {
@@ -72,13 +73,33 @@ public class ReservationMenu {
         System.out.print("Enter room ID: ");
         int roomId = scanner.nextInt();
 
-        System.out.print("Enter check-in date (yyyy-MM-dd): ");
-        String stringCheckIn = scanner.next();
-        LocalDate checkIn = LocalDate.parse(stringCheckIn);
+        scanner.nextLine();
 
-        System.out.print("Enter check-out date (yyyy-MM-dd): ");
-        String stringCheckOut = scanner.next();
-        LocalDate checkOut = LocalDate.parse(stringCheckOut);
+        LocalDate checkIn;
+
+        while (true) {
+            System.out.print("Enter check-in date (yyyy-MM-dd): ");
+
+            try {
+                checkIn = LocalDate.parse(scanner.nextLine());
+                break;
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date! Please use yyyy-MM-dd.");
+            }
+        }
+
+        LocalDate checkOut;
+
+        while (true) {
+            System.out.print("Enter check-out date (yyyy-MM-dd): ");
+
+            try {
+                checkOut = LocalDate.parse(scanner.nextLine());
+                break;
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date! Please use yyyy-MM-dd.");
+            }
+        }
 
         System.out.print("Enter the number of guests: ");
         int guestNumber = scanner.nextInt();

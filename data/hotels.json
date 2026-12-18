@@ -1,1 +1,13 @@
-[ ]
+[ {
+  "id" : 1,
+  "name" : "Landmark",
+  "city" : "Plovdiv"
+}, {
+  "id" : 2,
+  "name" : "Hotel Bulgaria",
+  "city" : "Burgas"
+}, {
+  "id" : 3,
+  "name" : "Agora Boutique",
+  "city" : "Sofia"
+} ]
