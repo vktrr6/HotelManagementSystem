@@ -198,7 +198,7 @@ public class ReservationMenu {
                 System.out.print("Enter the reservation ID: ");
                 int reservationId = scanner.nextInt();
 
-                System.out.print("Enter check-in date (yyyy-MM-dd): ");
+                System.out.print("Enter check-in date (yyyy-mm-dd): ");
                 String stringCheckIn = scanner.next();
                 LocalDate checkIn = LocalDate.parse(stringCheckIn);
 
@@ -211,7 +211,7 @@ public class ReservationMenu {
                 System.out.print("Enter the reservation ID: ");
                 int reservationId = scanner.nextInt();
 
-                System.out.print("Enter check-out date (yyyy-MM-dd): ");
+                System.out.print("Enter check-out date (yyyy-mm-dd): ");
                 String stringCheckOut = scanner.next();
                 LocalDate checkOut = LocalDate.parse(stringCheckOut);
 
