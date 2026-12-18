@@ -1,7 +1,6 @@
 package manager;
 
 import model.Hotel;
-import model.Room;
 import storage.HotelStorage;
 
 import java.util.ArrayList;
@@ -31,7 +30,6 @@ public class HotelManager {
         hotel.setId(newId);
 
         hotels.add(hotel);
-
         hotelStorage.save(hotels);
     }
 

@@ -1,6 +1,5 @@
 package manager;
 
-import model.Hotel;
 import model.Reservation;
 import model.Room;
 import storage.ReservationStorage;
@@ -37,7 +36,7 @@ public class ReservationManager {
 
         List<Room> rooms = roomManager.searchByHotel(hotelId);
 
-        for  (Room room : rooms) {
+        for (Room room : rooms) {
 
             for (Reservation reservation : reservations) {
 
@@ -67,7 +66,7 @@ public class ReservationManager {
         return true;
     }
 
-    public void addReservation(String clientName, int roomId, LocalDate checkInDate, LocalDate checkOutDate, int guestNumber) {
+    public void add(String clientName, int roomId, LocalDate checkInDate, LocalDate checkOutDate, int guestNumber) {
 
         Room room = roomManager.search(roomId);
 
@@ -302,5 +301,64 @@ public class ReservationManager {
         reservationStorage.save(reservations);
 
         System.out.println("Reservation removed successfully.");
+    }
+
+    public int countByMonth(int hotelId, int year, int month) {
+
+        int count = 0;
+
+        for (Reservation reservation : reservations) {
+
+            Room room = roomManager.search(reservation.getRoomId());
+
+            if (room == null) {
+                System.out.println("Room not found.");
+                continue;
+            }
+
+            if (room.getHotelId() == hotelId
+                    && reservation.getCheckIn().getYear() == year
+                    && reservation.getCheckIn().getMonthValue() == month) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public void printReport(int hotelId, int startYear, int startMonth, int endYear, int endMonth) {
+
+        String[] names = {
+                "January", "February", "March", "April",
+                "May", "June", "July", "August",
+                "September", "October", "November", "December"
+        };
+
+        if (startMonth < 1 || startMonth > 12 || endMonth < 1 || endMonth > 12) {
+            System.out.println("Month must be between 1 and 12.");
+            return;
+        }
+
+        if (startYear > endYear || (startYear == endYear && startMonth > endMonth)) {
+            System.out.println("Start period cannot be after end period.");
+            return;
+        }
+
+        int year = startYear;
+        int month = startMonth;
+
+        System.out.println("===== MONTHLY RESERVATION REPORT =====");
+
+        while (year < endYear || (year == endYear && month <= endMonth)) {
+
+            int count = countByMonth(hotelId, year, month);
+            System.out.println(names[month - 1] + " " + year + ": " + count);
+
+            month++;
+            if (month > 12) {
+                month = 1;
+                year++;
+            }
+        }
     }
 }
