@@ -78,26 +78,26 @@ public class ReservationMenu {
         LocalDate checkIn;
 
         while (true) {
-            System.out.print("Enter check-in date (yyyy-MM-dd): ");
+            System.out.print("Enter check-in date (yyyy-mm-dd): ");
 
             try {
                 checkIn = LocalDate.parse(scanner.nextLine());
                 break;
             } catch (DateTimeParseException e) {
-                System.out.println("Invalid date! Please use yyyy-MM-dd.");
+                System.out.println("Invalid date! Please use yyyy-mm-dd.");
             }
         }
 
         LocalDate checkOut;
 
         while (true) {
-            System.out.print("Enter check-out date (yyyy-MM-dd): ");
+            System.out.print("Enter check-out date (yyyy-mm-dd): ");
 
             try {
                 checkOut = LocalDate.parse(scanner.nextLine());
                 break;
             } catch (DateTimeParseException e) {
-                System.out.println("Invalid date! Please use yyyy-MM-dd.");
+                System.out.println("Invalid date! Please use yyyy-mm-dd.");
             }
         }
 

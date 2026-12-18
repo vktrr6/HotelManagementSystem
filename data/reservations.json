@@ -1,1 +1,22 @@
-[]
+[ {
+  "id" : 1,
+  "clientName" : "Gary Spasov",
+  "roomId" : 1,
+  "checkIn" : "2027-01-10",
+  "checkOut" : "2027-01-15",
+  "guestNumber" : 2
+}, {
+  "id" : 2,
+  "clientName" : "Boris Ivanov",
+  "roomId" : 2,
+  "checkIn" : "2027-01-20",
+  "checkOut" : "2027-02-01",
+  "guestNumber" : 4
+}, {
+  "id" : 3,
+  "clientName" : "Alexander Vasilev",
+  "roomId" : 3,
+  "checkIn" : "2027-01-01",
+  "checkOut" : "2027-01-03",
+  "guestNumber" : 1
+} ]
