@@ -42,6 +42,6 @@ public class Hotel {
 
     @Override
     public String toString() {
-        return String.format("%d. %s - %s", id, name, city);
+        return String.format("Hotel ID: %d | Name: %s | City: %s", id, name, city);
     }
 }

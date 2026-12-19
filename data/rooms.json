@@ -19,4 +19,25 @@
   "capacity" : 1,
   "price" : 105,
   "hotelId" : 3
+}, {
+  "id" : 4,
+  "number" : 404,
+  "type" : "DOUBLE",
+  "capacity" : 3,
+  "price" : 90,
+  "hotelId" : 1
+}, {
+  "id" : 5,
+  "number" : 134,
+  "type" : "APARTMENT",
+  "capacity" : 5,
+  "price" : 140,
+  "hotelId" : 2
+}, {
+  "id" : 6,
+  "number" : 199,
+  "type" : "SINGLE",
+  "capacity" : 1,
+  "price" : 67,
+  "hotelId" : 3
 } ]
